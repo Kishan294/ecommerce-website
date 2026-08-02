@@ -1,7 +1,7 @@
 import { config } from "@workspace/eslint-config/base"
+import type { Linter } from "eslint"
 
-/** @type {import("eslint").Linter.Config[]} */
-export default [
+const eslintConfig: Linter.Config[] = [
   ...config,
   {
     ignores: [
@@ -14,3 +14,5 @@ export default [
     ],
   },
 ]
+
+export default eslintConfig
