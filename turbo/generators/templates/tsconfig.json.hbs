@@ -1,5 +1,9 @@
 {
+{{#if (eq type "react-library")}}
+  "extends": "@workspace/typescript-config/react-library.json",
+{{else}}
   "extends": "@workspace/typescript-config/base.json",
+{{/if}}
   "compilerOptions": {
     "outDir": "dist"
   },

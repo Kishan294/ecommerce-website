@@ -12,8 +12,8 @@
     "format:check": "prettier --check \"**/*.{ts,tsx,md,json,css,yaml,yml}\"",
     "typecheck": "turbo typecheck",
     "clean": "git clean -xdf node_modules .turbo .next dist",
-    "gen": "turbo gen",
-    "gen:package": "turbo gen package",
+    "gen": "node ./node_modules/@turbo/gen/dist/cli.js run",
+    "gen:package": "node ./node_modules/@turbo/gen/dist/cli.js run package",
     "prepare": "husky"
   },
   "devDependencies": {
