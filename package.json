@@ -3,13 +3,18 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
-    "build": "turbo build",
     "dev": "turbo dev",
+    "build": "turbo build",
+    "start": "turbo start",
     "lint": "turbo lint",
-    "format": "turbo format",
+    "lint:fix": "turbo lint -- --fix",
+    "format": "prettier --write \"**/*.{ts,tsx,md,json,css,yaml,yml}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,md,json,css,yaml,yml}\"",
     "typecheck": "turbo typecheck",
-    "prepare": "husky",
-    "gen": "turbo gen"
+    "clean": "git clean -xdf node_modules .turbo .next dist",
+    "gen": "turbo gen",
+    "gen:package": "turbo gen package",
+    "prepare": "husky"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.2.1",
