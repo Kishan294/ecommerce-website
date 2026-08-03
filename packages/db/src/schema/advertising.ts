@@ -1,12 +1,5 @@
 import { relations } from "drizzle-orm"
-import {
-  integer,
-  pgEnum,
-  pgTable,
-  text,
-  timestamp,
-  uuid,
-} from "drizzle-orm/pg-core"
+import { pgEnum, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core"
 import { idColumn, moneyColumn, timestamps } from "./common"
 import { orders } from "./orders"
 import { products } from "./products"

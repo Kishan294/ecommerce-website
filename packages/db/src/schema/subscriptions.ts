@@ -8,7 +8,8 @@ import {
   timestamp,
   uuid,
 } from "drizzle-orm/pg-core"
-import { AddressDetails, idColumn, moneyColumn, timestamps } from "./common"
+import type { AddressDetails } from "./common"
+import { idColumn, moneyColumn, timestamps } from "./common"
 import { products, productVariants } from "./products"
 import { users } from "./users"
 

@@ -9,14 +9,8 @@ import {
   timestamp,
   uuid,
 } from "drizzle-orm/pg-core"
-import {
-  AddressDetails,
-  BankDetails,
-  idColumn,
-  moneyColumn,
-  ratingColumn,
-  timestamps,
-} from "./common"
+import type { BankDetails } from "./common"
+import { idColumn, moneyColumn, ratingColumn, timestamps } from "./common"
 
 export const userRoleEnum = pgEnum("user_role", [
   "customer",
