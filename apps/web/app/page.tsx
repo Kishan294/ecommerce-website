@@ -1,6 +1,11 @@
+import { createLogger } from "@workspace/logger"
 import { Button } from "@workspace/ui/components/button"
 
+const pageLogger = createLogger("web-page")
+
 export default function Page() {
+  pageLogger.info({ route: "/" }, "Rendering homepage")
+
   return (
     <div className="flex min-h-svh p-6">
       <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
