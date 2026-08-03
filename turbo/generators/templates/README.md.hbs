@@ -1,0 +1,44 @@
+# `@workspace/{{kebabCase name}}`
+
+{{description}}
+
+## Overview
+
+This is an internal workspace package within the monorepo.
+
+- **Package Type**: `{{type}}`
+- **Location**: `packages/{{kebabCase name}}`
+
+## Installation & Usage
+
+Add dependency to your application's `package.json`:
+
+```json
+"dependencies": {
+  "@workspace/{{kebabCase name}}": "workspace:*"
+}
+```
+
+Import in source files:
+
+{{#if (eq type "react-library")}}
+```tsx
+import { {{pascalCase name}} } from "@workspace/{{kebabCase name}}"
+
+export function Example() {
+  return <{{pascalCase name}}>Hello World</{{pascalCase name}}>
+}
+```
+{{else}}
+```ts
+import { {{camelCase name}}Helper } from "@workspace/{{kebabCase name}}"
+
+console.log({{camelCase name}}Helper())
+```
+{{/if}}
+
+## Development Scripts
+
+- `pnpm --filter @workspace/{{kebabCase name}} typecheck`: Run TypeScript compilation check.
+- `pnpm --filter @workspace/{{kebabCase name}} lint`: Run ESLint analysis.
+- `pnpm --filter @workspace/{{kebabCase name}} format`: Format files using Prettier.

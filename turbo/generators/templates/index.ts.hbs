@@ -1,0 +1,12 @@
+{{#if (eq type "react-library")}}
+export * from "./components/{{pascalCase name}}"
+{{else}}
+/**
+ * @workspace/{{kebabCase name}}
+ * {{description}}
+ */
+
+export function {{camelCase name}}Helper(): string {
+  return "@workspace/{{kebabCase name}}"
+}
+{{/if}}

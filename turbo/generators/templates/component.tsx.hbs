@@ -1,0 +1,17 @@
+import * as React from "react"
+
+export interface {{pascalCase name}}Props {
+  children?: React.ReactNode
+  className?: string
+}
+
+export function {{pascalCase name}}({
+  children,
+  className,
+}: {{pascalCase name}}Props): React.JSX.Element {
+  return (
+    <div className={className} data-workspace-package="{{kebabCase name}}">
+      {children ?? <span>{{pascalCase name}} Component</span>}
+    </div>
+  )
+}
