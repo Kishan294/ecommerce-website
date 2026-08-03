@@ -11,7 +11,15 @@ import {
 } from "drizzle-orm/pg-core"
 import type { AddressDetails } from "./common"
 import { idColumn, moneyColumn, timestamps } from "./common"
+import { invoices } from "./invoices"
+import { deliveryAssignments } from "./logistics"
+import { payments, refunds } from "./payments"
+import { sellerPayoutItems } from "./payouts"
 import { products, productVariants } from "./products"
+import { couponUsages } from "./promotions"
+import { returnItems, returnRequests } from "./returns"
+import { productReviews } from "./reviews"
+import { supportTickets } from "./support"
 import { sellerProfiles, users } from "./users"
 
 export const orderStatusEnum = pgEnum("order_status", [
@@ -128,6 +136,13 @@ export const ordersRelations = relations(orders, ({ one, many }) => ({
   items: many(orderItems),
   trackingLogs: many(orderTrackingLogs),
   shipments: many(shipments),
+  payment: one(payments),
+  refunds: many(refunds),
+  invoice: one(invoices),
+  returnRequest: one(returnRequests),
+  couponUsages: many(couponUsages),
+  reviews: many(productReviews),
+  supportTickets: many(supportTickets),
 }))
 
 export const orderItemsRelations = relations(orderItems, ({ one, many }) => ({
@@ -148,6 +163,8 @@ export const orderItemsRelations = relations(orderItems, ({ one, many }) => ({
     references: [productVariants.id],
   }),
   trackingLogs: many(orderTrackingLogs),
+  returnItems: many(returnItems),
+  payoutItems: many(sellerPayoutItems),
 }))
 
 export const orderTrackingLogsRelations = relations(
@@ -164,11 +181,12 @@ export const orderTrackingLogsRelations = relations(
   })
 )
 
-export const shipmentsRelations = relations(shipments, ({ one }) => ({
+export const shipmentsRelations = relations(shipments, ({ one, many }) => ({
   order: one(orders, {
     fields: [shipments.orderId],
     references: [orders.id],
   }),
+  assignments: many(deliveryAssignments),
 }))
 
 export type Order = typeof orders.$inferSelect

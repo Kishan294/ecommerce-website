@@ -9,8 +9,22 @@ import {
   timestamp,
   uuid,
 } from "drizzle-orm/pg-core"
+import { adCampaigns } from "./advertising"
+import { affiliateAccounts } from "./affiliates"
+import { auditLogs } from "./audit"
+import { carts } from "./carts"
 import type { BankDetails } from "./common"
 import { idColumn, moneyColumn, ratingColumn, timestamps } from "./common"
+import { deliveryAgents } from "./logistics"
+import { loyaltyAccounts } from "./loyalty"
+import { notifications } from "./notifications"
+import { orders } from "./orders"
+import { wallets } from "./payments"
+import { sellerPayouts } from "./payouts"
+import { products, warehouses } from "./products"
+import { productReviews } from "./reviews"
+import { subscriptions } from "./subscriptions"
+import { supportTickets } from "./support"
 
 export const userRoleEnum = pgEnum("user_role", [
   "customer",
@@ -83,7 +97,9 @@ export const wishlists = pgTable("wishlists", {
   userId: uuid("user_id")
     .references(() => users.id, { onDelete: "cascade" })
     .notNull(),
-  productId: uuid("product_id").notNull(),
+  productId: uuid("product_id")
+    .references(() => products.id, { onDelete: "cascade" })
+    .notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 })
 
@@ -95,14 +111,33 @@ export const usersRelations = relations(users, ({ one, many }) => ({
   }),
   addresses: many(addresses),
   wishlists: many(wishlists),
+  orders: many(orders),
+  carts: many(carts),
+  reviews: many(productReviews),
+  notifications: many(notifications),
+  wallet: one(wallets),
+  loyaltyAccount: one(loyaltyAccounts),
+  supportTickets: many(supportTickets),
+  subscriptions: many(subscriptions),
+  auditLogs: many(auditLogs),
+  affiliateAccount: one(affiliateAccounts),
+  deliveryAgent: one(deliveryAgents),
 }))
 
-export const sellerProfilesRelations = relations(sellerProfiles, ({ one }) => ({
-  user: one(users, {
-    fields: [sellerProfiles.userId],
-    references: [users.id],
-  }),
-}))
+export const sellerProfilesRelations = relations(
+  sellerProfiles,
+  ({ one, many }) => ({
+    user: one(users, {
+      fields: [sellerProfiles.userId],
+      references: [users.id],
+    }),
+    products: many(products),
+    warehouses: many(warehouses),
+    payouts: many(sellerPayouts),
+    supportTickets: many(supportTickets),
+    adCampaigns: many(adCampaigns),
+  })
+)
 
 export const addressesRelations = relations(addresses, ({ one }) => ({
   user: one(users, {
@@ -115,6 +150,10 @@ export const wishlistsRelations = relations(wishlists, ({ one }) => ({
   user: one(users, {
     fields: [wishlists.userId],
     references: [users.id],
+  }),
+  product: one(products, {
+    fields: [wishlists.productId],
+    references: [products.id],
   }),
 }))
 

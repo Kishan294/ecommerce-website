@@ -9,8 +9,17 @@ import {
   timestamp,
   uuid,
 } from "drizzle-orm/pg-core"
+import { productEmbeddings } from "./ai"
+import { productBundleItems } from "./bundles"
+import { cartItems } from "./carts"
 import { idColumn, moneyColumn, ratingColumn, timestamps } from "./common"
-import { sellerProfiles } from "./users"
+import { orderItems } from "./orders"
+import { priceAlerts, productPriceHistory } from "./price_history"
+import { flashSaleProducts } from "./promotions"
+import { productQna, productReviews } from "./reviews"
+import { subscriptions } from "./subscriptions"
+import { sellerProfiles, wishlists } from "./users"
+import { warehouseBatches } from "./warehouse_batches"
 
 export const productStatusEnum = pgEnum("product_status", [
   "draft",
@@ -155,6 +164,17 @@ export const productsRelations = relations(products, ({ one, many }) => ({
     references: [categories.id],
   }),
   variants: many(productVariants),
+  reviews: many(productReviews),
+  qna: many(productQna),
+  wishlists: many(wishlists),
+  cartItems: many(cartItems),
+  orderItems: many(orderItems),
+  embeddings: many(productEmbeddings),
+  priceHistory: many(productPriceHistory),
+  priceAlerts: many(priceAlerts),
+  subscriptions: many(subscriptions),
+  flashSaleProducts: many(flashSaleProducts),
+  bundleItems: many(productBundleItems),
 }))
 
 export const productVariantsRelations = relations(
@@ -165,6 +185,10 @@ export const productVariantsRelations = relations(
       references: [products.id],
     }),
     inventoryLogs: many(inventoryLogs),
+    cartItems: many(cartItems),
+    orderItems: many(orderItems),
+    batches: many(warehouseBatches),
+    subscriptions: many(subscriptions),
   })
 )
 
@@ -174,6 +198,7 @@ export const warehousesRelations = relations(warehouses, ({ one, many }) => ({
     references: [sellerProfiles.id],
   }),
   inventoryLogs: many(inventoryLogs),
+  batches: many(warehouseBatches),
 }))
 
 export const inventoryLogsRelations = relations(inventoryLogs, ({ one }) => ({
