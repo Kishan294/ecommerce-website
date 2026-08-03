@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "turbo dev",
+    "dev:trigger": "pnpm dlx trigger.dev@latest dev -c ./packages/trigger/trigger.config.ts",
     "build": "turbo build",
     "start": "turbo start",
     "lint": "turbo lint",
