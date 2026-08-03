@@ -5,10 +5,9 @@ import {
   jsonb,
   pgTable,
   text,
-  timestamp,
   uuid,
 } from "drizzle-orm/pg-core"
-import { idColumn, ratingColumn, timestamps } from "./common"
+import { idColumn, ratingColumn, timestamps, tzTimestamp } from "./common"
 import { orders } from "./orders"
 import { products } from "./products"
 import { users } from "./users"
@@ -47,7 +46,7 @@ export const reviewHelpfulVotes = pgTable("review_helpful_votes", {
     .references(() => users.id, { onDelete: "cascade" })
     .notNull(),
   isHelpful: boolean("is_helpful").default(true).notNull(),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
+  createdAt: tzTimestamp("created_at").defaultNow().notNull(),
 })
 
 export const productQna = pgTable("product_qna", {
@@ -63,7 +62,7 @@ export const productQna = pgTable("product_qna", {
   }),
   isAnswered: boolean("is_answered").default(false).notNull(),
   helpfulCount: integer("helpful_count").default(0).notNull(),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
+  createdAt: tzTimestamp("created_at").defaultNow().notNull(),
 })
 
 // Drizzle Relations (SoC)

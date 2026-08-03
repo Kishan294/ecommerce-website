@@ -1,13 +1,6 @@
 import { relations } from "drizzle-orm"
-import {
-  jsonb,
-  pgEnum,
-  pgTable,
-  text,
-  timestamp,
-  uuid,
-} from "drizzle-orm/pg-core"
-import { idColumn, timestamps } from "./common"
+import { jsonb, pgEnum, pgTable, text, uuid } from "drizzle-orm/pg-core"
+import { idColumn, timestamps, tzTimestamp } from "./common"
 import { orders } from "./orders"
 import { sellerProfiles, users } from "./users"
 
@@ -62,7 +55,7 @@ export const supportMessages = pgTable("support_messages", {
   }),
   message: text("message").notNull(),
   attachments: jsonb("attachments").$type<string[]>().default([]).notNull(),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
+  createdAt: tzTimestamp("created_at").defaultNow().notNull(),
 })
 
 // Drizzle Relations (SoC)

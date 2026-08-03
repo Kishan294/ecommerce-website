@@ -5,10 +5,9 @@ import {
   pgEnum,
   pgTable,
   text,
-  timestamp,
   uuid,
 } from "drizzle-orm/pg-core"
-import { idColumn } from "./common"
+import { idColumn, tzTimestamp } from "./common"
 import { users } from "./users"
 
 export const notificationTypeEnum = pgEnum("notification_type", [
@@ -40,8 +39,8 @@ export const notifications = pgTable("notifications", {
   isRead: boolean("is_read").default(false).notNull(),
   deepLink: text("deep_link"), // e.g. /orders/ORD-123 or /products/iphone-15
   metadata: jsonb("metadata").$type<Record<string, unknown>>().default({}),
-  readAt: timestamp("read_at"),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
+  readAt: tzTimestamp("read_at"),
+  createdAt: tzTimestamp("created_at").defaultNow().notNull(),
 })
 
 export const notificationsRelations = relations(notifications, ({ one }) => ({

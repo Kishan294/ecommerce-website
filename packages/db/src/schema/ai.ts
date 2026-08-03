@@ -5,10 +5,15 @@ import {
   pgEnum,
   pgTable,
   text,
-  timestamp,
   uuid,
 } from "drizzle-orm/pg-core"
-import { idColumn, moneyColumn, ratingColumn, timestamps } from "./common"
+import {
+  idColumn,
+  moneyColumn,
+  ratingColumn,
+  timestamps,
+  tzTimestamp,
+} from "./common"
 import { categories, products, productVariants } from "./products"
 import { orders } from "./orders"
 import { users } from "./users"
@@ -42,7 +47,7 @@ export const productEmbeddings = pgTable("product_embeddings", {
   embeddingModel: text("embedding_model").notNull(), // e.g. gemini-embedding-001, text-embedding-3-small
   embedding: jsonb("embedding").$type<number[]>().notNull(), // Vector array (1536 / 768 float values)
   contentChunk: text("content_chunk").notNull(),
-  updatedAt: timestamp("updated_at")
+  updatedAt: tzTimestamp("updated_at")
     .defaultNow()
     .$onUpdate(() => new Date())
     .notNull(),
@@ -69,7 +74,7 @@ export const aiChatMessages = pgTable("ai_chat_messages", {
     .$type<string[]>()
     .default([]),
   tokenCount: integer("token_count"),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
+  createdAt: tzTimestamp("created_at").defaultNow().notNull(),
 })
 
 // User Behavior & Interaction Logs (Personalized AI Recommendation Engine)
@@ -87,7 +92,7 @@ export const userBehaviorLogs = pgTable("user_behavior_logs", {
   searchQuery: text("search_query"),
   dwellTimeSeconds: integer("dwell_time_seconds"),
   metadata: jsonb("metadata").$type<Record<string, unknown>>().default({}),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
+  createdAt: tzTimestamp("created_at").defaultNow().notNull(),
 })
 
 // AI Fraud Detection & Order Risk Assessment
@@ -101,7 +106,7 @@ export const aiFraudDetectionLogs = pgTable("ai_fraud_detection_logs", {
   riskLevel: text("risk_level").notNull(), // low, medium, high, critical
   riskFactors: jsonb("risk_factors").$type<string[]>().default([]).notNull(),
   decision: text("decision").notNull(), // approve, flag_review, block
-  createdAt: timestamp("created_at").defaultNow().notNull(),
+  createdAt: tzTimestamp("created_at").defaultNow().notNull(),
 })
 
 // AI Dynamic Pricing Logs
@@ -114,7 +119,7 @@ export const aiDynamicPricingLogs = pgTable("ai_dynamic_pricing_logs", {
   newPrice: moneyColumn("new_price").notNull(),
   reason: text("reason").notNull(), // demand_surge, competitor_match, inventory_clearance
   algorithmVersion: text("algorithm_version").default("v1.0"),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
+  createdAt: tzTimestamp("created_at").defaultNow().notNull(),
 })
 
 // Drizzle Relations (SoC)

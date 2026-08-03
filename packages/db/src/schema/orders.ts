@@ -6,20 +6,20 @@ import {
   pgEnum,
   pgTable,
   text,
-  timestamp,
   uuid,
 } from "drizzle-orm/pg-core"
+import { affiliateReferrals } from "./affiliates"
+import { aiFraudDetectionLogs } from "./ai"
 import type { AddressDetails } from "./common"
-import { idColumn, moneyColumn, timestamps } from "./common"
+import { idColumn, moneyColumn, timestamps, tzTimestamp } from "./common"
 import { invoices } from "./invoices"
-import { deliveryAssignments } from "./logistics"
+import { rewardTransactions } from "./loyalty"
 import { payments, refunds } from "./payments"
 import { sellerPayoutItems } from "./payouts"
 import { products, productVariants } from "./products"
 import { couponUsages } from "./promotions"
 import { returnItems, returnRequests } from "./returns"
 import { productReviews } from "./reviews"
-import { supportTickets } from "./support"
 import { sellerProfiles, users } from "./users"
 
 export const orderStatusEnum = pgEnum("order_status", [
@@ -70,7 +70,7 @@ export const orders = pgTable("orders", {
   totalAmount: moneyColumn("total_amount").notNull(),
   shippingAddress: jsonb("shipping_address").$type<AddressDetails>().notNull(),
   billingAddress: jsonb("billing_address").$type<AddressDetails>(),
-  estimatedDeliveryDate: timestamp("estimated_delivery_date"),
+  estimatedDeliveryDate: tzTimestamp("estimated_delivery_date"),
   ...timestamps,
 })
 
@@ -95,7 +95,7 @@ export const orderItems = pgTable("order_items", {
   tax: moneyColumn("tax").default("0.00").notNull(),
   status: orderItemStatusEnum("status").default("pending").notNull(),
   trackingNumber: text("tracking_number"),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
+  createdAt: tzTimestamp("created_at").defaultNow().notNull(),
 })
 
 export const orderTrackingLogs = pgTable("order_tracking_logs", {
@@ -111,7 +111,7 @@ export const orderTrackingLogs = pgTable("order_tracking_logs", {
   notes: text("notes"),
   latitude: doublePrecision("latitude"),
   longitude: doublePrecision("longitude"),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
+  createdAt: tzTimestamp("created_at").defaultNow().notNull(),
 })
 
 export const shipments = pgTable("shipments", {
@@ -121,10 +121,10 @@ export const shipments = pgTable("shipments", {
     .notNull(),
   courierPartner: text("courier_partner").notNull(),
   awbNumber: text("awb_number").notNull().unique(),
-  dispatchDate: timestamp("dispatch_date"),
-  deliveryDate: timestamp("delivery_date"),
+  dispatchDate: tzTimestamp("dispatch_date"),
+  deliveryDate: tzTimestamp("delivery_date"),
   status: text("status").default("manifested").notNull(),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
+  createdAt: tzTimestamp("created_at").defaultNow().notNull(),
 })
 
 // Drizzle Relations (SoC)
@@ -136,13 +136,15 @@ export const ordersRelations = relations(orders, ({ one, many }) => ({
   items: many(orderItems),
   trackingLogs: many(orderTrackingLogs),
   shipments: many(shipments),
-  payment: one(payments),
+  payments: many(payments),
   refunds: many(refunds),
-  invoice: one(invoices),
-  returnRequest: one(returnRequests),
+  invoices: many(invoices),
+  returnRequests: many(returnRequests),
   couponUsages: many(couponUsages),
+  aiFraudDetectionLogs: many(aiFraudDetectionLogs),
+  rewardTransactions: many(rewardTransactions),
+  affiliateReferrals: many(affiliateReferrals),
   reviews: many(productReviews),
-  supportTickets: many(supportTickets),
 }))
 
 export const orderItemsRelations = relations(orderItems, ({ one, many }) => ({
@@ -164,7 +166,7 @@ export const orderItemsRelations = relations(orderItems, ({ one, many }) => ({
   }),
   trackingLogs: many(orderTrackingLogs),
   returnItems: many(returnItems),
-  payoutItems: many(sellerPayoutItems),
+  sellerPayoutItems: many(sellerPayoutItems),
 }))
 
 export const orderTrackingLogsRelations = relations(
@@ -181,12 +183,11 @@ export const orderTrackingLogsRelations = relations(
   })
 )
 
-export const shipmentsRelations = relations(shipments, ({ one, many }) => ({
+export const shipmentsRelations = relations(shipments, ({ one }) => ({
   order: one(orders, {
     fields: [shipments.orderId],
     references: [orders.id],
   }),
-  assignments: many(deliveryAssignments),
 }))
 
 export type Order = typeof orders.$inferSelect

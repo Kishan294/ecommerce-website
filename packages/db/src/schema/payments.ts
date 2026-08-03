@@ -1,13 +1,6 @@
 import { relations } from "drizzle-orm"
-import {
-  jsonb,
-  pgEnum,
-  pgTable,
-  text,
-  timestamp,
-  uuid,
-} from "drizzle-orm/pg-core"
-import { idColumn, moneyColumn, timestamps } from "./common"
+import { jsonb, pgEnum, pgTable, text, uuid } from "drizzle-orm/pg-core"
+import { idColumn, moneyColumn, timestamps, tzTimestamp } from "./common"
 import { orders } from "./orders"
 import { users } from "./users"
 
@@ -76,8 +69,8 @@ export const refunds = pgTable("refunds", {
   reason: text("reason"),
   status: refundStatusEnum("status").default("pending").notNull(),
   gatewayRefundId: text("gateway_refund_id"),
-  processedAt: timestamp("processed_at"),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
+  processedAt: tzTimestamp("processed_at"),
+  createdAt: tzTimestamp("created_at").defaultNow().notNull(),
 })
 
 export const wallets = pgTable("wallets", {
@@ -88,7 +81,7 @@ export const wallets = pgTable("wallets", {
     .unique(),
   balance: moneyColumn("balance").default("0.00").notNull(),
   currency: text("currency").default("INR").notNull(),
-  updatedAt: timestamp("updated_at")
+  updatedAt: tzTimestamp("updated_at")
     .defaultNow()
     .$onUpdate(() => new Date())
     .notNull(),
@@ -104,7 +97,7 @@ export const walletTransactions = pgTable("wallet_transactions", {
   referenceType: text("reference_type"), // refund, cashback, order_payment
   referenceId: text("reference_id"),
   description: text("description"),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
+  createdAt: tzTimestamp("created_at").defaultNow().notNull(),
 })
 
 // Drizzle Relations (SoC)

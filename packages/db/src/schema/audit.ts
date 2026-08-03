@@ -1,13 +1,6 @@
 import { relations } from "drizzle-orm"
-import {
-  integer,
-  jsonb,
-  pgTable,
-  text,
-  timestamp,
-  uuid,
-} from "drizzle-orm/pg-core"
-import { idColumn } from "./common"
+import { integer, jsonb, pgTable, text, uuid } from "drizzle-orm/pg-core"
+import { idColumn, tzTimestamp } from "./common"
 import { users } from "./users"
 
 export const auditLogs = pgTable("audit_logs", {
@@ -20,21 +13,21 @@ export const auditLogs = pgTable("audit_logs", {
   newValues: jsonb("new_values").$type<Record<string, unknown>>(),
   ipAddress: text("ip_address"),
   userAgent: text("user_agent"),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
+  createdAt: tzTimestamp("created_at").defaultNow().notNull(),
 })
 
 export const searchSynonyms = pgTable("search_synonyms", {
   id: idColumn(),
   term: text("term").notNull().unique(), // e.g. "mobile"
   synonyms: jsonb("synonyms").$type<string[]>().notNull(), // ["phone", "smartphone", "cellphone"]
-  createdAt: timestamp("created_at").defaultNow().notNull(),
+  createdAt: tzTimestamp("created_at").defaultNow().notNull(),
 })
 
 export const popularSearches = pgTable("popular_searches", {
   id: idColumn(),
   query: text("query").notNull().unique(),
   searchCount: integer("search_count").default(1).notNull(),
-  lastSearchedAt: timestamp("last_searched_at").defaultNow().notNull(),
+  lastSearchedAt: tzTimestamp("last_searched_at").defaultNow().notNull(),
 })
 
 export const auditLogsRelations = relations(auditLogs, ({ one }) => ({

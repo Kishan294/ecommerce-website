@@ -6,13 +6,18 @@ import {
   pgEnum,
   pgTable,
   text,
-  timestamp,
   uuid,
 } from "drizzle-orm/pg-core"
-import { productEmbeddings } from "./ai"
+import { adClicks } from "./advertising"
+import { productEmbeddings, userBehaviorLogs } from "./ai"
 import { productBundleItems } from "./bundles"
-import { cartItems } from "./carts"
-import { idColumn, moneyColumn, ratingColumn, timestamps } from "./common"
+import {
+  idColumn,
+  moneyColumn,
+  ratingColumn,
+  timestamps,
+  tzTimestamp,
+} from "./common"
 import { orderItems } from "./orders"
 import { priceAlerts, productPriceHistory } from "./price_history"
 import { flashSaleProducts } from "./promotions"
@@ -44,7 +49,7 @@ export const categories = pgTable("categories", {
   description: text("description"),
   imageUrl: text("image_url"),
   iconUrl: text("icon_url"),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
+  createdAt: tzTimestamp("created_at").defaultNow().notNull(),
 })
 
 export const brands = pgTable("brands", {
@@ -54,7 +59,7 @@ export const brands = pgTable("brands", {
   logoUrl: text("logo_url"),
   description: text("description"),
   isVerified: boolean("is_verified").default(false).notNull(),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
+  createdAt: tzTimestamp("created_at").defaultNow().notNull(),
 })
 
 export const products = pgTable("products", {
@@ -118,7 +123,7 @@ export const warehouses = pgTable("warehouses", {
   city: text("city").notNull(),
   state: text("state").notNull(),
   postalCode: text("postal_code").notNull(),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
+  createdAt: tzTimestamp("created_at").defaultNow().notNull(),
 })
 
 export const inventoryLogs = pgTable("inventory_logs", {
@@ -132,7 +137,7 @@ export const inventoryLogs = pgTable("inventory_logs", {
   changeQuantity: integer("change_quantity").notNull(),
   type: inventoryChangeTypeEnum("type").notNull(),
   reason: text("reason"),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
+  createdAt: tzTimestamp("created_at").defaultNow().notNull(),
 })
 
 // Drizzle Relations (SoC)
@@ -144,6 +149,7 @@ export const categoriesRelations = relations(categories, ({ one, many }) => ({
   }),
   subcategories: many(categories, { relationName: "category_parent" }),
   products: many(products),
+  userBehaviorLogs: many(userBehaviorLogs),
 }))
 
 export const brandsRelations = relations(brands, ({ many }) => ({
@@ -164,17 +170,18 @@ export const productsRelations = relations(products, ({ one, many }) => ({
     references: [categories.id],
   }),
   variants: many(productVariants),
-  reviews: many(productReviews),
-  qna: many(productQna),
-  wishlists: many(wishlists),
-  cartItems: many(cartItems),
   orderItems: many(orderItems),
+  reviews: many(productReviews),
   embeddings: many(productEmbeddings),
   priceHistory: many(productPriceHistory),
-  priceAlerts: many(priceAlerts),
+  wishlists: many(wishlists),
+  flashSales: many(flashSaleProducts),
+  qna: many(productQna),
   subscriptions: many(subscriptions),
-  flashSaleProducts: many(flashSaleProducts),
   bundleItems: many(productBundleItems),
+  userBehaviorLogs: many(userBehaviorLogs),
+  priceAlerts: many(priceAlerts),
+  adClicks: many(adClicks),
 }))
 
 export const productVariantsRelations = relations(
@@ -185,10 +192,13 @@ export const productVariantsRelations = relations(
       references: [products.id],
     }),
     inventoryLogs: many(inventoryLogs),
-    cartItems: many(cartItems),
-    orderItems: many(orderItems),
     batches: many(warehouseBatches),
+    orderItems: many(orderItems),
+    embeddings: many(productEmbeddings),
     subscriptions: many(subscriptions),
+    bundleItems: many(productBundleItems),
+    priceHistory: many(productPriceHistory),
+    priceAlerts: many(priceAlerts),
   })
 )
 

@@ -5,10 +5,9 @@ import {
   pgEnum,
   pgTable,
   text,
-  timestamp,
   uuid,
 } from "drizzle-orm/pg-core"
-import { idColumn, moneyColumn } from "./common"
+import { idColumn, moneyColumn, tzTimestamp } from "./common"
 import { orders } from "./orders"
 import { products } from "./products"
 import { users } from "./users"
@@ -32,9 +31,9 @@ export const coupons = pgTable("coupons", {
   perUserLimit: integer("per_user_limit").default(1).notNull(),
   usedCount: integer("used_count").default(0).notNull(),
   isActive: boolean("is_active").default(true).notNull(),
-  startDate: timestamp("start_date"),
-  endDate: timestamp("end_date"),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
+  startDate: tzTimestamp("start_date"),
+  endDate: tzTimestamp("end_date"),
+  createdAt: tzTimestamp("created_at").defaultNow().notNull(),
 })
 
 export const couponUsages = pgTable("coupon_usages", {
@@ -49,17 +48,17 @@ export const couponUsages = pgTable("coupon_usages", {
     .references(() => orders.id, { onDelete: "cascade" })
     .notNull(),
   discountApplied: moneyColumn("discount_applied").notNull(),
-  usedAt: timestamp("used_at").defaultNow().notNull(),
+  usedAt: tzTimestamp("used_at").defaultNow().notNull(),
 })
 
 export const flashSales = pgTable("flash_sales", {
   id: idColumn(),
   title: text("title").notNull(),
   bannerUrl: text("banner_url"),
-  startTime: timestamp("start_time").notNull(),
-  endTime: timestamp("end_time").notNull(),
+  startTime: tzTimestamp("start_time").notNull(),
+  endTime: tzTimestamp("end_time").notNull(),
   isActive: boolean("is_active").default(true).notNull(),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
+  createdAt: tzTimestamp("created_at").defaultNow().notNull(),
 })
 
 export const flashSaleProducts = pgTable("flash_sale_products", {

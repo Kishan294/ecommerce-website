@@ -6,25 +6,35 @@ import {
   pgEnum,
   pgTable,
   text,
-  timestamp,
   uuid,
 } from "drizzle-orm/pg-core"
-import { adCampaigns } from "./advertising"
-import { affiliateAccounts } from "./affiliates"
+import { adCampaigns, adClicks } from "./advertising"
+import { affiliateAccounts, affiliateReferrals } from "./affiliates"
+import { aiChatSessions, aiFraudDetectionLogs, userBehaviorLogs } from "./ai"
 import { auditLogs } from "./audit"
 import { carts } from "./carts"
 import type { BankDetails } from "./common"
-import { idColumn, moneyColumn, ratingColumn, timestamps } from "./common"
+import {
+  idColumn,
+  moneyColumn,
+  ratingColumn,
+  timestamps,
+  tzTimestamp,
+} from "./common"
+import { invoices } from "./invoices"
 import { deliveryAgents } from "./logistics"
 import { loyaltyAccounts } from "./loyalty"
 import { notifications } from "./notifications"
-import { orders } from "./orders"
-import { wallets } from "./payments"
+import { orderItems, orders } from "./orders"
+import { payments, wallets } from "./payments"
 import { sellerPayouts } from "./payouts"
+import { priceAlerts } from "./price_history"
 import { products, warehouses } from "./products"
-import { productReviews } from "./reviews"
+import { couponUsages } from "./promotions"
+import { returnRequests } from "./returns"
+import { productQna, productReviews, reviewHelpfulVotes } from "./reviews"
 import { subscriptions } from "./subscriptions"
-import { supportTickets } from "./support"
+import { supportMessages, supportTickets } from "./support"
 
 export const userRoleEnum = pgEnum("user_role", [
   "customer",
@@ -89,7 +99,7 @@ export const addresses = pgTable("addresses", {
   latitude: doublePrecision("latitude"),
   longitude: doublePrecision("longitude"),
   isDefault: boolean("is_default").default(false).notNull(),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
+  createdAt: tzTimestamp("created_at").defaultNow().notNull(),
 })
 
 export const wishlists = pgTable("wishlists", {
@@ -100,7 +110,7 @@ export const wishlists = pgTable("wishlists", {
   productId: uuid("product_id")
     .references(() => products.id, { onDelete: "cascade" })
     .notNull(),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
+  createdAt: tzTimestamp("created_at").defaultNow().notNull(),
 })
 
 // Drizzle Relations (SoC)
@@ -122,6 +132,19 @@ export const usersRelations = relations(users, ({ one, many }) => ({
   auditLogs: many(auditLogs),
   affiliateAccount: one(affiliateAccounts),
   deliveryAgent: one(deliveryAgents),
+  returnRequests: many(returnRequests),
+  couponUsages: many(couponUsages),
+  payments: many(payments),
+  userBehaviorLogs: many(userBehaviorLogs),
+  aiChatSessions: many(aiChatSessions),
+  aiFraudDetectionLogs: many(aiFraudDetectionLogs),
+  priceAlerts: many(priceAlerts),
+  adClicks: many(adClicks),
+  invoices: many(invoices),
+  qna: many(productQna),
+  reviewHelpfulVotes: many(reviewHelpfulVotes),
+  supportMessages: many(supportMessages),
+  affiliateReferrals: many(affiliateReferrals),
 }))
 
 export const sellerProfilesRelations = relations(
@@ -136,6 +159,8 @@ export const sellerProfilesRelations = relations(
     payouts: many(sellerPayouts),
     supportTickets: many(supportTickets),
     adCampaigns: many(adCampaigns),
+    orderItems: many(orderItems),
+    invoices: many(invoices),
   })
 )
 

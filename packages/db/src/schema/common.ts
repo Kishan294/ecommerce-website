@@ -18,11 +18,17 @@ export const ratingColumn = (name: string) =>
   numeric(name, { precision: 3, scale: 2 })
 
 /**
- * Reusable timestamp columns (created_at & updated_at with auto-update trigger)
+ * Reusable timestamp column generator with timezone & date mode
+ */
+export const tzTimestamp = (name: string) =>
+  timestamp(name, { mode: "date", withTimezone: true })
+
+/**
+ * Reusable timestamp columns (created_at & updated_at with auto-update trigger and timezone)
  */
 export const timestamps = {
-  createdAt: timestamp("created_at").defaultNow().notNull(),
-  updatedAt: timestamp("updated_at")
+  createdAt: tzTimestamp("created_at").defaultNow().notNull(),
+  updatedAt: tzTimestamp("updated_at")
     .defaultNow()
     .$onUpdate(() => new Date())
     .notNull(),

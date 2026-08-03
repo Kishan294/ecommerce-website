@@ -5,11 +5,10 @@ import {
   pgEnum,
   pgTable,
   text,
-  timestamp,
   uuid,
 } from "drizzle-orm/pg-core"
 import type { AddressDetails } from "./common"
-import { idColumn, moneyColumn, timestamps } from "./common"
+import { idColumn, moneyColumn, timestamps, tzTimestamp } from "./common"
 import { orders, orderItems } from "./orders"
 import { users } from "./users"
 
@@ -51,7 +50,7 @@ export const returnRequests = pgTable("return_requests", {
   status: returnStatusEnum("status").default("requested").notNull(),
   pickupAddress: jsonb("pickup_address").$type<AddressDetails>().notNull(),
   totalRefundAmount: moneyColumn("total_refund_amount"),
-  pickupDate: timestamp("pickup_date"),
+  pickupDate: tzTimestamp("pickup_date"),
   adminNotes: text("admin_notes"),
   ...timestamps,
 })
@@ -70,7 +69,7 @@ export const returnItems = pgTable("return_items", {
   proofImages: jsonb("proof_images").$type<string[]>().default([]).notNull(),
   inspectionStatus: text("inspection_status").default("pending"),
   refundAmount: moneyColumn("refund_amount").notNull(),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
+  createdAt: tzTimestamp("created_at").defaultNow().notNull(),
 })
 
 // Drizzle Relations (SoC)
