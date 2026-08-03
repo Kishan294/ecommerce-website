@@ -2,7 +2,23 @@
   "$schema": "https://turbo.build/schema.json",
   "ui": "tui",
   "globalDependencies": [".env", ".env.local", "tsconfig.json"],
-  "globalEnv": ["NODE_ENV", "VERCEL_URL", "DATABASE_URL", "DB_MAX_CONNECTIONS"],
+  "globalEnv": [
+    "NODE_ENV",
+    "CI",
+    "SKIP_ENV_VALIDATION",
+    "npm_lifecycle_event",
+    "VERCEL_URL",
+    "DATABASE_URL",
+    "POSTGRES_DB",
+    "POSTGRES_USER",
+    "POSTGRES_PASSWORD",
+    "REDIS_URL",
+    "SMTP_HOST",
+    "SMTP_PORT",
+    "GEMINI_API_KEY",
+    "NEXT_PUBLIC_APP_URL",
+    "NEXT_PUBLIC_ENABLE_AI_CHAT"
+  ],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],

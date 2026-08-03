@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@workspace/env": "workspace:*",
     "@workspace/ui": "workspace:*",
     "lucide-react": "^1.28.0",
     "next": "16.2.12",
