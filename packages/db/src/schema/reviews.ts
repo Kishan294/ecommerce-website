@@ -107,10 +107,12 @@ export const productQnaRelations = relations(productQna, ({ one }) => ({
   user: one(users, {
     fields: [productQna.userId],
     references: [users.id],
+    relationName: "product_qna_user",
   }),
   answeredBy: one(users, {
     fields: [productQna.answeredByUserId],
     references: [users.id],
+    relationName: "product_qna_answered_by_user",
   }),
 }))
 

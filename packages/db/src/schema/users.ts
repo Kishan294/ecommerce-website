@@ -141,7 +141,10 @@ export const usersRelations = relations(users, ({ one, many }) => ({
   priceAlerts: many(priceAlerts),
   adClicks: many(adClicks),
   invoices: many(invoices),
-  qna: many(productQna),
+  askedQna: many(productQna, { relationName: "product_qna_user" }),
+  answeredQna: many(productQna, {
+    relationName: "product_qna_answered_by_user",
+  }),
   reviewHelpfulVotes: many(reviewHelpfulVotes),
   supportMessages: many(supportMessages),
   affiliateReferrals: many(affiliateReferrals),

@@ -15,6 +15,13 @@
       "when": 1785724485442,
       "tag": "0001_misty_true_believers",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1785819022102,
+      "tag": "0002_useful_franklin_richards",
+      "breakpoints": true
     }
   ]
 }
