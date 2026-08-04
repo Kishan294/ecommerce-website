@@ -4,7 +4,7 @@ import { appClientEnvSchema, appServerEnvSchema } from "./domains/app"
 import { databaseEnvSchema } from "./domains/database"
 import { mailEnvSchema } from "./domains/mail"
 import { redisEnvSchema } from "./domains/redis"
-import { triggerEnvSchema } from "./domains/trigger"
+import { hatchetEnvSchema } from "./domains/hatchet"
 
 /**
  * Next.js Environment Variable Validation for App Router Frontend & Server Components.
@@ -17,7 +17,7 @@ export const env = createEnv({
     ...redisEnvSchema,
     ...mailEnvSchema,
     ...aiEnvSchema,
-    ...triggerEnvSchema,
+    ...hatchetEnvSchema,
   },
   client: {
     ...appClientEnvSchema,

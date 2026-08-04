@@ -4,7 +4,7 @@ import { appServerEnvSchema } from "./domains/app"
 import { databaseEnvSchema } from "./domains/database"
 import { mailEnvSchema } from "./domains/mail"
 import { redisEnvSchema } from "./domains/redis"
-import { triggerEnvSchema } from "./domains/trigger"
+import { hatchetEnvSchema } from "./domains/hatchet"
 
 /**
  * Pure Node.js Environment Validation for Backend Services, Database Seeders,
@@ -17,7 +17,7 @@ export const env = createEnv({
     ...redisEnvSchema,
     ...mailEnvSchema,
     ...aiEnvSchema,
-    ...triggerEnvSchema,
+    ...hatchetEnvSchema,
   },
   runtimeEnv: process.env,
   skipValidation:

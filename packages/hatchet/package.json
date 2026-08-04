@@ -1,29 +1,28 @@
 {
-  "name": "@workspace/trigger",
+  "name": "@workspace/hatchet",
   "version": "0.0.0",
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts",
-    "./client": "./src/client.ts",
-    "./tasks/*": "./src/tasks/*.ts"
+    ".": "./src/index.ts"
   },
   "scripts": {
+    "dev": "dotenv -e ../../.env -- tsx watch src/worker.ts",
+    "start": "dotenv -e ../../.env -- tsx src/worker.ts",
     "lint": "eslint .",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@trigger.dev/sdk": "^4.5.4",
-    "@workspace/db": "workspace:*",
+    "@hatchet-dev/typescript-sdk": "^1.28.0",
     "@workspace/env": "workspace:*",
     "@workspace/logger": "workspace:*"
   },
   "devDependencies": {
-    "@types/node": "catalog:",
     "@workspace/eslint-config": "workspace:*",
     "@workspace/typescript-config": "workspace:*",
     "eslint": "catalog:",
+    "tsx": "^4.19.3",
     "typescript": "catalog:"
   }
 }
